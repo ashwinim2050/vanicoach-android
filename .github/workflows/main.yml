@@ -8,6 +8,9 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: .github/workflows
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -25,6 +28,12 @@ jobs:
 
       - name: Build Debug APK
         run: gradle assembleDebug
+
+      - name: Upload VaniCoach APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: VaniCoach-APK
+          path: .github/workflows/app/build/outputs/apk/debug/app-debug.apk
 
       - name: Upload VaniCoach APK
         uses: actions/upload-artifact@v4
