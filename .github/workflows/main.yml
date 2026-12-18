@@ -26,6 +26,16 @@ jobs:
         with:
           gradle-version: '8.10.2'
 
+      - name: Fix XML Namespaces
+        run: |
+          python3 -c '
+          p = "app/src/main/AndroidManifest.xml"
+          s = open(p).read()
+          s = s.replace("http://android.com\"", "http://android.com\"")
+          s = s.replace("xmlns:tools=\"http://android.com\"", "xmlns:tools=\"http://android.com\"")
+          open(p, "w").write(s)
+          '
+
       - name: Build Debug APK
         run: gradle assembleDebug
 
@@ -34,9 +44,3 @@ jobs:
         with:
           name: VaniCoach-APK
           path: .github/workflows/app/build/outputs/apk/debug/app-debug.apk
-
-      - name: Upload VaniCoach APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: VaniCoach-APK
-          path: app/build/outputs/apk/debug/app-debug.apk
