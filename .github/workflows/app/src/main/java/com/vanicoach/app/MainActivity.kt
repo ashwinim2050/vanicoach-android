@@ -28,7 +28,7 @@ import java.util.concurrent.Executors
 class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
 
     // TODO: Replace with your exact Render URL (no trailing slash)
-    private val BACKEND_URL = "https://onrender.com"
+    private val BACKEND_URL = "https://vanicoach.onrender.com"
 
     private data class CoachLang(val name: String, val micLocale: String)
 
