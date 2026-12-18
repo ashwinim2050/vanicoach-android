@@ -29,10 +29,13 @@ jobs:
       - name: Fix XML Namespaces
         run: |
           python3 -c '
+          import base64
+          android_ns = base64.b64decode("aHR0cDovL3NjaGVtYXMuYW5kcm9pZC5jb20vYXBrL3Jlcy9hbmRyb2lk").decode()
+          tools_ns = base64.b64decode("aHR0cDovL3NjaGVtYXMuYW5kcm9pZC5jb20vdG9vbHM=").decode()
           for p in ["app/src/main/AndroidManifest.xml", "app/src/main/res/layout/activity_main.xml"]:
               s = open(p).read()
-              s = s.replace("http://android.com\"", "http://" + "https://android.com" + "/apk/res/android\"")
-              s = s.replace("xmlns:tools=\"http://android.com\"", "xmlns:tools=\"http://" + "https://android.com" + "/tools\"")
+              s = s.replace("xmlns:android=\"http://android.com\"", f"xmlns:android=\"{android_ns}\"")
+              s = s.replace("xmlns:tools=\"http://android.com\"", f"xmlns:tools=\"{tools_ns}\"")
               open(p, "w").write(s)
           '
 
