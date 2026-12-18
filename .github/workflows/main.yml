@@ -29,11 +29,11 @@ jobs:
       - name: Fix XML Namespaces
         run: |
           python3 -c '
-          p = "app/src/main/AndroidManifest.xml"
-          s = open(p).read()
-          s = s.replace("http://android.com\"", "http://android.com\"")
-          s = s.replace("xmlns:tools=\"http://android.com\"", "xmlns:tools=\"http://android.com\"")
-          open(p, "w").write(s)
+          for p in ["app/src/main/AndroidManifest.xml", "app/src/main/res/layout/activity_main.xml"]:
+              s = open(p).read()
+              s = s.replace("http://android.com\"", "http://" + "https://android.com" + "/apk/res/android\"")
+              s = s.replace("xmlns:tools=\"http://android.com\"", "xmlns:tools=\"http://" + "https://android.com" + "/tools\"")
+              open(p, "w").write(s)
           '
 
       - name: Build Debug APK
